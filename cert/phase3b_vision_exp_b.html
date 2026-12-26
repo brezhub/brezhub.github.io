@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vision OCR &amp; Multimodal Coexistence (Phase 3B) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Phase 3B — Experiment B: True Qwen3.5-9B Vision Specialist Report</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T11:22:16.228468</code></li>
+<li><strong>Vision Specialist:</strong> <code>local/vision-docui-qwen35-9b</code> (<code>MubitLabs/Mubit-Vision-Qwen3.5-9B-DocUI</code>, Apache-2.0, compiled to <code>.brez</code>)</li>
+<li><strong>Image-0 Logit Divergence (Base vs Vision LoRA):</strong> <code>base lp0 = -0.26294</code> vs <code>vision lp0 = -0.71898</code> (<strong><code>|diff| = 0.45604</code></strong> — proves Vision LoRA actively modifies multimodal logits!)</li>
+<li><strong>GPU Worker PID Unchanged:</strong> <strong><code>True</code></strong> (<code>[623694]</code>) | <strong>VRAM:</strong> <code>19166 -&gt; 19656 MiB</code> (<code>+490 MiB</code>)</li>
+<li><strong>3-Tier Memory State:</strong> <code>{&#x27;memory_topology&#x27;: &#x27;split&#x27;, &#x27;tier_mode&#x27;: &#x27;3-tier-split&#x27;, &#x27;max_gold_slots&#x27;: 4, &#x27;max_silver_slots&#x27;: 11, &#x27;free_host_ram_bytes&#x27;: 22598389760, &#x27;silver_ram_budget_bytes&#x27;: 11299194880, &#x27;tier_idle_ttl_s&#x27;: 1800.0, &#x27;gold_count&#x27;: 4, &#x27;silver_count&#x27;: 1, &#x27;bronze_count&#x27;: 0}</code></li>
+</ul>
+<h2>4-Way Multimodal Comparison (8 Diverse Document / Table / Chart / Form Images)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Condition</th><th>Vision Model</th><th>Co-Active Text LoRA</th><th>Field Accuracy</th><th>Exact Images</th><th>Avg Latency</th><th>Co-Text OK</th></tr></thead><tbody>
+<tr><td><code>1_base_root</code></td><td><code>Qwen/Qwen3.5-9B</code></td><td><code>none</code></td><td><strong>26/27 (96.3%)</strong></td><td>7/8</td><td>1.28s</td><td>n/a</td></tr>
+<tr><td><code>2_vision_lora</code></td><td><code>local/vision-docui-qwen35-9b</code></td><td><code>none</code></td><td><strong>25/27 (92.6%)</strong></td><td>6/8</td><td>2.03s</td><td>n/a</td></tr>
+<tr><td><code>3_vision_plus_rust_concurrent</code></td><td><code>local/vision-docui-qwen35-9b</code></td><td><code>local/rust-coder-qwen35-9b</code></td><td><strong>25/27 (92.6%)</strong></td><td>6/8</td><td>1.88s</td><td>8/8</td></tr>
+<tr><td><code>4_vision_plus_sql_concurrent</code></td><td><code>local/vision-docui-qwen35-9b</code></td><td><code>community/partha11_qwen35-9b-sql:v2</code></td><td><strong>25/27 (92.6%)</strong></td><td>6/8</td><td>1.99s</td><td>8/8</td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

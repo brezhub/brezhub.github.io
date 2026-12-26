@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C11 Green AI Efficiency Study (3 Randomized Trials) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>BREZ UCP-1 C11 — Full Green AI Environmental Study (Repeated Randomized Trials)</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-26T02:54:31.330814</code> | <strong>Trials:</strong> <code>3</code> (seed=<code>42</code>) | <strong>Thinking:</strong> <code>False</code> | <strong>Grid:</strong> <code>230.0 gCO₂e/kWh</code></li>
+<li><strong>Randomized Server/Arm Schedules:</strong> <code>{&#x27;servers&#x27;: [[&#x27;small_4b&#x27;, &#x27;large_9b&#x27;], [&#x27;small_4b&#x27;, &#x27;large_9b&#x27;], [&#x27;large_9b&#x27;, &#x27;small_4b&#x27;]], &#x27;small_arms&#x27;: [[&#x27;B&#x27;, &#x27;C&#x27;, &#x27;C_auto&#x27;], [&#x27;C_auto&#x27;, &#x27;C&#x27;, &#x27;B&#x27;], [&#x27;B&#x27;, &#x27;C_auto&#x27;, &#x27;C&#x27;]]}</code></li>
+</ul>
+<h2>1. Steady-State Efficiency (Models Already Loaded — Mean ± Std across Trials)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Arm</th><th>Configuration</th><th>Acc % (mean ± std)</th><th>Wh (mean ± std)</th><th>J / Solved (mean ± std)</th><th>Solved / Wh (mean ± std)</th><th>gCO₂e / 1k Solved</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td>Large Generalist (Qwen3.5-9B FP8)</td><td><code>44.0 ± 0.0%</code></td><td><code>46.092 ± 0.016</code></td><td><code>7542.29 ± 2.54</code></td><td><strong><code>0.477 ± 0.000</code></strong></td><td><code>481.869 ± 0.162 g</code></td></tr>
+<tr><td><strong>B</strong></td><td>Small Base (Qwen3.5-4B FP8)</td><td><code>40.67 ± 1.15%</code></td><td><code>27.428 ± 0.030</code></td><td><code>4858.82 ± 140.56</code></td><td><strong><code>0.741 ± 0.022</code></strong></td><td><code>310.425 ± 8.98 g</code></td></tr>
+<tr><td><strong>C</strong></td><td>Brez Direct (Qwen3.5-4B FP8 + SDPO Math r=16)</td><td><code>45.33 ± 3.06%</code></td><td><code>33.046 ± 0.381</code></td><td><code>5262.69 ± 319.22</code></td><td><strong><code>0.686 ± 0.041</code></strong></td><td><code>336.227 ± 20.394 g</code></td></tr>
+<tr><td><strong>C_auto</strong></td><td>Brez Auto-Routed (Qwen3.5-4B FP8 + 3 r=16 .brez, model=auto)</td><td><code>52.0 ± 4.0%</code></td><td><code>33.083 ± 0.073</code></td><td><code>4598.81 ± 353.13</code></td><td><strong><code>0.786 ± 0.060</code></strong></td><td><code>293.813 ± 22.56 g</code></td></tr>
+</tbody></table></div>
+<h2>2. Deployment Efficiency (Includes Startup/Model-Loading + Routing + Switching — Mean ± Std)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Arm</th><th>Configuration</th><th>Startup Wh (mean)</th><th>Total Deploy Wh</th><th>Deploy J / Solved</th><th>Deploy Solved / Wh</th><th>Deploy gCO₂e / 1k</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td>Large Generalist (Qwen3.5-9B FP8)</td><td><code>7.223</code></td><td><code>53.314 ± 0.038</code></td><td><code>8724.16 ± 6.2</code></td><td><strong><code>0.413 ± 0.000</code></strong></td><td><code>557.377 ± 0.396 g</code></td></tr>
+<tr><td><strong>B</strong></td><td>Small Base (Qwen3.5-4B FP8)</td><td><code>6.288</code></td><td><code>33.716 ± 0.021</code></td><td><code>5972.56 ± 165.42</code></td><td><strong><code>0.603 ± 0.017</code></strong></td><td><code>381.58 ± 10.569 g</code></td></tr>
+<tr><td><strong>C</strong></td><td>Brez Direct (Qwen3.5-4B FP8 + SDPO Math r=16)</td><td><code>6.288</code></td><td><code>39.334 ± 0.345</code></td><td><code>6264.7 ± 392.77</code></td><td><strong><code>0.576 ± 0.036</code></strong></td><td><code>400.244 ± 25.093 g</code></td></tr>
+<tr><td><strong>C_auto</strong></td><td>Brez Auto-Routed (Qwen3.5-4B FP8 + 3 r=16 .brez, model=auto)</td><td><code>6.288</code></td><td><code>39.371 ± 0.108</code></td><td><code>5472.95 ± 421.36</code></td><td><strong><code>0.660 ± 0.051</code></strong></td><td><code>349.66 ± 26.92 g</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

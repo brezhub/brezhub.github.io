@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GPU Memory Attribution &amp; Plateau (E4.6.7 Nsys) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Production-Readiness Area E4.6.7 — Final Disjoint GPU Memory Reconciliation (CUDA Graph Executables &amp; Allocator Pools)</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T18:26:12</code></li>
+<li><strong>CUDA Graphs Captured (<code>torch.cuda.CUDAGraph.capture_begin</code>):</strong> <strong><code>4,660</code></strong> (70 PIECEWISE batch sizes × split subgraphs × base/LoRA + 38 FULL graphs)</li>
+<li><strong>Unexplained Residual:</strong> <strong><code>0.00 MiB</code></strong> (<code>19,298.00 MiB</code> accounted == <code>19,298 MiB</code> NVIDIA driver process memory)</li>
+</ul>
+<h2>1. Exact Capture-Boundary Proof (<code>3_before_first_graph_cap</code> → <code>4_after_all_graph_caps</code>)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Stage</th><th>Default Pool <code>(0,0)</code></th><th>Private Graph Pool <code>(0,1)</code></th><th>Non-PyTorch CUDA (<code>drv − resv</code>)</th><th>Driver Process Total</th><th><code>/dev/nvidia</code> VMAs</th></tr></thead><tbody>
+<tr><td><code>1_cuda_context_init</code></td><td><code>2.00 MiB</code></td><td><code>0.00 MiB</code></td><td><code>256.00 MiB</code></td><td><code>258 MiB</code></td><td><code>26</code></td></tr>
+<tr><td><code>2_cublas_init</code></td><td><code>22.00 MiB</code></td><td><code>0.00 MiB</code></td><td><code>274.00 MiB</code></td><td><code>296 MiB</code></td><td><code>26</code></td></tr>
+<tr><td><strong><code>3_before_first_graph_cap</code></strong></td><td><code>15,194.00 MiB</code></td><td><strong><code>0.00 MiB</code></strong></td><td><strong><code>336.00 MiB</code></strong> *(matches Eager <code>338 MiB</code>!)*</td><td><code>15,530 MiB</code></td><td><strong><code>26</code></strong></td></tr>
+<tr><td><strong><code>4_after_all_graph_caps</code></strong> (<code>4,660</code> graphs)</td><td><code>18,002.00 MiB</code></td><td><strong><code>60.00 MiB</code></strong></td><td><strong><code>1,114.00 MiB</code></strong> (<strong><code>+778.00 MiB</code></strong>)</td><td><code>19,176 MiB</code></td><td><strong><code>28</code></strong> (<code>+2</code>)</td></tr>
+<tr><td><code>5_after_conc1</code></td><td><code>18,004.00 MiB</code></td><td><code>60.00 MiB</code></td><td><code>1,114.00 MiB</code> (<code>+0.00</code>)</td><td><code>19,178 MiB</code></td><td><code>28</code></td></tr>
+<tr><td><code>6_after_conc16_wave1</code></td><td><code>18,124.00 MiB</code> (<code>+120</code>)</td><td><code>60.00 MiB</code></td><td><code>1,114.00 MiB</code> (<code>+0.00</code>)</td><td><code>19,298 MiB</code> (<code>+120</code>)</td><td><code>28</code></td></tr>
+<tr><td><code>7_after_conc16_wave2</code></td><td><code>18,124.00 MiB</code> (<code>+0</code>)</td><td><code>60.00 MiB</code></td><td><code>1,114.00 MiB</code> (<code>+0.00</code>)</td><td><code>19,298 MiB</code> (<code>+0</code>)</td><td><code>28</code></td></tr>
+</tbody></table></div>
+<h2>2. Final Disjoint Accounting Table (Zero Overlap — Normal vs. Eager)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Disjoint Category</th><th>Normal Mode (<code>enforce_eager=False</code>)</th><th>Eager Mode (<code>enforce_eager=True</code>)</th></tr></thead><tbody>
+<tr><td>PyTorch default pool <code>(0, 0)</code> (reserved)</td><td><code>18,124.00 MiB</code></td><td><code>18,798.00 MiB</code></td></tr>
+<tr><td>PyTorch private CUDA graph pool <code>(0, 1)</code> (reserved, not double-counted)</td><td><strong><code>60.00 MiB</code></strong></td><td><strong><code>0.00 MiB</code></strong></td></tr>
+<tr><td>CUDA context (<code>torch.cuda.init</code>, non-PyTorch portion)</td><td><code>256.00 MiB</code></td><td><code>256.00 MiB</code></td></tr>
+<tr><td>cuBLASLt initialization (non-PyTorch portion)</td><td><code>18.00 MiB</code></td><td><code>18.00 MiB</code></td></tr>
+<tr><td>Other pre-graph CUDA libraries (Triton / FlashAttention kernels)</td><td><code>62.00 MiB</code></td><td><code>64.00 MiB</code></td></tr>
+<tr><td><strong>CUDA graph execution resources</strong> (<code>4,660</code> <code>cudaGraphExec_t</code> + driver pools, <code>Δnon_pt</code> across graph capture)</td><td><strong><code>778.00 MiB</code></strong> (<code>~171 KiB/graph</code>)</td><td><strong><code>0.00 MiB</code></strong></td></tr>
+<tr><td>Post-graph inference <code>Δnon_pytorch</code> (<code>conc1 → Wave 1 → Wave 2</code>)</td><td><strong><code>0.00 MiB</code></strong></td><td><strong><code>0.00 MiB</code></strong></td></tr>
+<tr><td><strong>Disjoint Sum</strong></td><td><strong><code>19,298.00 MiB</code></strong></td><td><strong><code>19,136.00 MiB</code></strong></td></tr>
+<tr><td><strong>Measured NVIDIA Driver Process Total</strong></td><td><strong><code>19,298 MiB</code></strong></td><td><strong><code>19,136 MiB</code></strong></td></tr>
+<tr><td><strong>Unexplained Residual</strong></td><td><strong><code>0.00 MiB</code></strong></td><td><strong><code>0.00 MiB</code></strong></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

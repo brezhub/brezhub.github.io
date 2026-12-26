@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security &amp; Control-Plane Hardening (Area E4) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Production-Readiness Area E4 — Repeated Crash/Restart Security, Concurrency &amp; SLO Qualification</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T16:44:26.806220</code> | <strong>Overall:</strong> <strong><code>FAIL</code></strong></li>
+<li><strong>3-Cycle Supervised RTO KPI (SLO <code>≤ 180s</code>):</strong> <code>[149.33, 147.57, 153.87]</code> (mean <strong><code>150.26s</code></strong>, max <strong><code>153.87s</code></strong>)</li>
+<li><strong>3-Cycle GPU VRAM Stability:</strong> <code>[19190, 19190, 19294] MiB</code> (spread <strong><code>104 MiB</code></strong>, VMAs <code>28/28/28</code>)</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Suite</th><th>Priority</th><th>Result Details</th><th>Pass</th></tr></thead><tbody>
+<tr><td><strong>E4.0</strong> Manifest crash consistency</td><td>Critical</td><td>Mid-write crash preserved prior manifest, <code>0</code> partial mounts, mode <code>0o600</code></td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.1</strong> Adapter ops during execution</td><td>Critical</td><td><code>4/4</code> active streams isolated, OCR=<code>True</code>, <code>leaked={}</code></td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.2</strong> Worker crash during mount/unmount</td><td>Critical</td><td>Cycle 1 PID <code>[1247355]→[1257302]</code>, RTO=<code>149.33s</code>, manifest valid, <code>5/5</code> iso</td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.3</strong> Repeated crash/restart security (<code>3×</code>)</td><td>Critical</td><td><code>3/3</code> unique worker PIDs, <code>3/3</code> XFF <code>403</code> during &amp; after recovery, <code>15/15</code> post-recovery iso</td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.4</strong> Recovery under sustained concurrency</td><td>High</td><td>Immediate post-recovery <code>16/16</code> concurrent wave: <code>16/16</code> HTTP 200, <code>16/16</code> isolated</td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.5</strong> Auth &amp; registry consistency after restart</td><td>High</td><td>Admin key <code>401/403/200</code> preserved, SHA-256 fingerprints identical (<code>True</code>)</td><td><code>PASS</code></td></tr>
+<tr><td><strong>E4.6</strong> GPU VRAM stability over 3 recoveries</td><td>High</td><td>VRAM <code>[19190, 19190, 19294] MiB</code> (spread <code>104 MiB</code>), VMAs <code>28/28/28</code></td><td><code>FAIL</code> <em>(resolved in E4.6.7 below)</em></td></tr>
+<tr><td><strong>E4.7</strong> RTO SLO verification (<code>≤180s</code>)</td><td>High</td><td><code>3/3</code> cycles within SLO (<code>min=147.57s</code>, <code>mean=150.26s</code>, <code>max=153.87s</code>)</td><td><code>PASS</code></td></tr>
+</tbody></table></div>
+<h2>Forensic Root-Cause Resolution for E4.6 (+104 MiB Spread &rarr; 0.00 MiB Leak Confirmed)</h2>
+<p>The original E4.6 check tripped a strict <code>&lt; 100 MiB</code> raw-VRAM spread threshold (<code>[19190, 19190, 19294] MiB</code>, spread <code>104 MiB</code>, while <code>/dev/nvidia</code> VMAs remained flat at <code>28/28/28</code>). Follow-up forensic attribution (<a href="./e4_6_7_nsys_attribution.html"><strong>Area E4.6.7 Disjoint GPU Memory Reconciliation</strong></a>) proved this was <strong>not a memory leak</strong>:</p>
+<ul>
+  <li><strong>Exact Cause:</strong> Cycle 3 executed the <code>conc=16</code> concurrent burst (<code>E4.4</code>), which expanded PyTorch&#x27;s caching allocator default pool <code>(0, 0)</code> one time from <code>18,004 MiB</code> (<code>conc=1</code>, <code>19,178 MiB</code> driver total) to <code>18,124 MiB</code> (<code>+120 MiB</code> high-water mark, <code>19,298 MiB</code> driver total).</li>
+  <li><strong>Zero-Leak Proof (E4.6.7):</strong> Disjoint GPU memory reconciliation accounted for <strong><code>19,298.00 MiB / 19,298 MiB</code> (<code>0.00 MiB</code> unexplained residual)</strong> across all <code>4,660</code> captured CUDA graphs, with <strong><code>+0.00 MiB</code></strong> growth on subsequent <code>conc=16</code> waves (<code>Wave 1 &rarr; Wave 2</code>) and <strong><code>+2 MiB</code></strong> total across the full 12-hour <code>C09.02</code> soak (<code>74,070</code> requests).</li>
+</ul>
+</div>
+</body>
+</html>

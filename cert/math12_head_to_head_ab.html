@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Math-12 Head-to-Head Specialist A/B — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez 12-Task Competition Math Head-to-Head A/B (<code>Qwen/Qwen3.5-9B</code> vs. <code>community/jackrong_qwen35-9b-math-reasoning</code>)</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-24T09:09:48.414586</code> | <strong>Specialist Outperforms Base:</strong> <strong><code>True</code></strong></li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Metric</th><th>Base <code>Qwen/Qwen3.5-9B</code></th><th>Math Specialist <code>jackrong_qwen35-9b-math-reasoning</code></th><th>Delta</th></tr></thead><tbody>
+<tr><td><strong>Exact Accuracy</strong></td><td><code>0/12</code></td><td><code>10/12</code></td><td><code>+10</code></td></tr>
+<tr><td><strong>Truncated (hit 2560 tok)</strong></td><td><code>11/12</code></td><td><code>2/12</code></td><td><code>-9</code></td></tr>
+<tr><td><strong>Mean / Median Latency</strong></td><td><code>33.017s</code> / <code>33.021s</code></td><td><code>33.365s</code> / <code>32.752s</code></td><td><code>+0.348s</code></td></tr>
+<tr><td><strong>Total Completion Tokens</strong></td><td><code>30720</code></td><td><code>20094</code></td><td><code>-10626</code></td></tr>
+</tbody></table></div>
+<h2>Per-Task Breakdown</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Task</th><th>Expected</th><th>Base (Got / Pass / Wall / Toks)</th><th>Math Specialist (Got / Pass / Wall / Toks)</th></tr></thead><tbody>
+<tr><td><code>math_01_mod_pow</code></td><td><code>7</code></td><td><code>None</code> / <code>FAIL</code> / <code>32.945s</code> / <code>2560</code></td><td><code>7</code> / <code>PASS</code> / <code>17.617s</code> / <code>862</code></td></tr>
+<tr><td><code>math_02_trailing_zeros</code></td><td><code>505</code></td><td><code>None</code> / <code>FAIL</code> / <code>32.974s</code> / <code>2560</code></td><td><code>None</code> / <code>FAIL</code> / <code>50.949s</code> / <code>2560</code></td></tr>
+<tr><td><code>math_03_divisors_count</code></td><td><code>72</code></td><td><code>5</code> / <code>FAIL</code> / <code>32.985s</code> / <code>2560</code></td><td><code>72</code> / <code>PASS</code> / <code>15.852s</code> / <code>796</code></td></tr>
+<tr><td><code>math_04_crt</code></td><td><code>53</code></td><td><code>None</code> / <code>FAIL</code> / <code>32.985s</code> / <code>2560</code></td><td><code>53</code> / <code>PASS</code> / <code>21.665s</code> / <code>1088</code></td></tr>
+<tr><td><code>math_05_grid_paths_avoid</code></td><td><code>262</code></td><td><code>None</code> / <code>FAIL</code> / <code>32.997s</code> / <code>2560</code></td><td><code>262</code> / <code>PASS</code> / <code>14.868s</code> / <code>746</code></td></tr>
+<tr><td><code>math_06_derangements_7</code></td><td><code>1854</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.002s</code> / <code>2560</code></td><td><code>1854</code> / <code>PASS</code> / <code>40.759s</code> / <code>2048</code></td></tr>
+<tr><td><code>math_07_diophantine_nonneg</code></td><td><code>21</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.04s</code> / <code>2560</code></td><td><code>21</code> / <code>PASS</code> / <code>48.678s</code> / <code>2446</code></td></tr>
+<tr><td><code>math_08_sum_of_squares_div</code></td><td><code>2103</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.061s</code> / <code>2560</code></td><td><code>None</code> / <code>FAIL</code> / <code>50.947s</code> / <code>2560</code></td></tr>
+<tr><td><code>math_09_poly_eval_mod</code></td><td><code>89</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.052s</code> / <code>2560</code></td><td><code>89</code> / <code>PASS</code> / <code>29.533s</code> / <code>1485</code></td></tr>
+<tr><td><code>math_10_euler_totient_sum</code></td><td><code>216</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.04s</code> / <code>2560</code></td><td><code>216</code> / <code>PASS</code> / <code>35.972s</code> / <code>1808</code></td></tr>
+<tr><td><code>math_11_binomial_mod</code></td><td><code>756</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.042s</code> / <code>2560</code></td><td><code>756</code> / <code>PASS</code> / <code>48.73s</code> / <code>2448</code></td></tr>
+<tr><td><code>math_12_recurrence</code></td><td><code>4921</code></td><td><code>None</code> / <code>FAIL</code> / <code>33.075s</code> / <code>2560</code></td><td><code>4921</code> / <code>PASS</code> / <code>24.805s</code> / <code>1247</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

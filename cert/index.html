@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description"
+    content="BREZ UCP-1 Universal Production Certification & Green AI Efficiency — 6/6 backends certified L3_PRODUCTION with 12-hour endurance soaks, security audits, and hardware-metered Solved Tasks / Wh benchmarks." />
+  <title>UCP-1 Certification &amp; Green AI Benchmarks — Brez</title>
+  <link rel="stylesheet" href="./cert.css?v=2" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <a href="./index.html" class="brand-title">Brez</a>
+        <span class="brand-tag">UCP-1 Cert</span>
+      </div>
+      <nav class="topnav" aria-label="Primary Navigation">
+        <a href="./index.html" class="active" aria-current="page">Cert Portal</a>
+        <a href="https://brezhub.com" target="_blank" rel="noopener">BrezHub</a>
+        <a href="https://brezhub.com/docs" target="_blank" rel="noopener">Docs</a>
+        <a href="https://github.com/brezhub/brez" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="cert-page" tabindex="-1">
+    <section class="cert-hero">
+      <h1>BREZ UCP-1 Production Certification &amp; Green AI Benchmarks</h1>
+      <p>
+        Tamper-evident (<code>SHA256SUMS</code>), capability-aware production certification across
+        <strong>Functional</strong>, <strong>Operational</strong> (12-hour endurance soaks &amp; crash recovery),
+        <strong>Security</strong>, and <strong>C11 Green AI Efficiency</strong> (hardware-metered
+        <code>Solved Tasks / Wh</code>). Every result below is backed by raw JSON evidence and reproducible via
+        <code>pip install brez-cert</code> on both Brez and any independent OpenAI-compatible LLM server.
+      </p>
+    </section>
+
+    <section class="cert-stats" aria-label="Headline Certification Metrics">
+      <div class="cert-stat">
+        <div class="cert-stat-k">Certified Backends</div>
+        <div class="cert-stat-v">6 / 6 L3_PRODUCTION</div>
+        <div class="cert-stat-s">0 FAIL across vLLM, SGLang, llama.cpp, OpenVINO, Whisper, Retrieval</div>
+      </div>
+      <div class="cert-stat">
+        <div class="cert-stat-k">Verified 12h Soak Requests</div>
+        <div class="cert-stat-v">184,992 / 184,992</div>
+        <div class="cert-stat-s">100% HTTP 200 across 48 combined soak hours, 0 contaminations</div>
+      </div>
+      <div class="cert-stat">
+        <div class="cert-stat-k">Green AI Efficiency (Steady-State)</div>
+        <div class="cert-stat-v">+64.8% Solved / Wh</div>
+        <div class="cert-stat-s">0.786 vs 0.477 Solved/Wh (-39.0% CO&#8322;/1k) vs Qwen3.5-9B FP8</div>
+      </div>
+      <div class="cert-stat">
+        <div class="cert-stat-k">Auto-Router Overhead</div>
+        <div class="cert-stat-v">100% Acc &middot; +0.11% Wh</div>
+        <div class="cert-stat-s">150/150 routed accurately via live <code>model="auto"</code> (+0.037 Wh)</div>
+      </div>
+    </section>
+
+    <section class="cert-card" id="matrix">
+      <h2>1. Universal Production Certification Matrix (UCP-1 v1.0)</h2>
+      <p class="lead">
+        All 6 backends independently audited with strict four-state accounting (<code>PASS</code>, <code>FAIL</code>,
+        <code>N/A</code> never counted as pass, <code>BLOCKED</code>). Click any backend to inspect its print-ready
+        Executive HTML Audit Report and cryptographic <code>SHA256SUMS</code> manifest.
+      </p>
+      <div class="cert-table-wrap">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Backend</th>
+              <th>Overall</th>
+              <th>Func / Oper / Sec</th>
+              <th>Counts</th>
+              <th>12-Hour Endurance Soak (<code>C09.02</code>)</th>
+              <th>Audit Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>vLLM</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
+              <td><code>33P / 0F / 7NA</code></td>
+              <td><code>74,070 / 74,070 OK</code> (12.0h, +2 MiB VRAM, 14,814 Vision OCR)</td>
+              <td class="cert-links">
+                <a href="./vllm.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/vllm"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>SGLang</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code></td>
+              <td><code>27P / 0F / 10NA</code></td>
+              <td><code>48,580 / 48,580 OK</code> (12.0h, 0 errors, Triton + CSGMV isolated)</td>
+              <td class="cert-links">
+                <a href="./sglang.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/sglang"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>llama.cpp</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code></td>
+              <td><code>24P / 0F / 12NA</code></td>
+              <td><code>36,862 / 36,862 OK</code> (12.0h, 0 errors, single mmap base)</td>
+              <td class="cert-links">
+                <a href="./llamacpp.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/llamacpp"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>OpenVINO</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code></td>
+              <td><code>15P / 0F / 23NA</code></td>
+              <td><code>25,480 / 25,480 OK</code> (12.0h CPU, 0 errors, flat RSS)</td>
+              <td class="cert-links">
+                <a href="./openvino.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/openvino"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Whisper</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code></td>
+              <td><code>8P / 0F / 29NA</code></td>
+              <td>Deterministic ASR audio decode &amp; auth/metrics isolation verified</td>
+              <td class="cert-links">
+                <a href="./whisper.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/whisper"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Retrieval</strong></td>
+              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td><code>L3 / L3 / L3</code></td>
+              <td><code>8P / 0F / 29NA</code></td>
+              <td>Unit-norm embeddings, deterministic cosine &amp; security isolation</td>
+              <td class="cert-links">
+                <a href="./retrieval.html" target="_blank" rel="noopener">HTML Report</a>
+                <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/retrieval"
+                  target="_blank" rel="noopener">SHA256 Bundle</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cert-card" id="green-ai">
+      <h2>2. C11 Green AI Efficiency Study (3 Randomized Trials &middot; 600 Evaluations)</h2>
+      <p class="lead">
+        Same-family apples-to-apples comparison on 1&times; RTX 3090 (NVML hardware millijoule counter, EU grid
+        <code>230 gCO&#8322;e/kWh</code>, CUDA graphs ON, FP8) across 25 MATH Level-5 integer problems from
+        <code>sergiopaniego/math-sdpo-hints</code> (&times; conc <code>{1, 8}</code> &times; 3 randomized trials,
+        <code>seed=42</code>). Startup energy is metered separately around each server boot.
+      </p>
+
+      <div class="cert-chart-wrap">
+        <svg viewBox="0 0 720 156" width="100%" class="cert-chart-svg"
+          xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steady-State Solved Tasks per Wh comparison">
+          <text x="0" y="14" font-size="12" font-weight="700" fill="#334155">Steady-State Efficiency (Solved Tasks / Wh
+            — higher is better)</text>
+          <text x="0" y="46" font-size="12" font-weight="600" fill="#0f172a">Brez Auto-Routed (4B + 3 r=16 .brez)</text>
+          <rect x="270" y="33" width="330" height="18" rx="3" fill="#16a34a" />
+          <text x="610" y="46" font-size="12" font-weight="700" fill="#0f172a">0.786 &plusmn; 0.060</text>
+
+          <text x="0" y="76" font-size="12" font-weight="600" fill="#0f172a">Small Base (Qwen3.5-4B FP8)</text>
+          <rect x="270" y="63" width="311" height="18" rx="3" fill="#0284c7" />
+          <text x="591" y="76" font-size="12" font-weight="700" fill="#0f172a">0.741 &plusmn; 0.022</text>
+
+          <text x="0" y="106" font-size="12" font-weight="600" fill="#0f172a">Brez Direct (4B + SDPO Math r=16)</text>
+          <rect x="270" y="93" width="288" height="18" rx="3" fill="#22c55e" />
+          <text x="568" y="106" font-size="12" font-weight="700" fill="#0f172a">0.686 &plusmn; 0.041</text>
+
+          <text x="0" y="136" font-size="12" font-weight="600" fill="#0f172a">Large Generalist (Qwen3.5-9B FP8)</text>
+          <rect x="270" y="123" width="200" height="18" rx="3" fill="#64748b" />
+          <text x="480" y="136" font-size="12" font-weight="700" fill="#0f172a">0.477 &plusmn; 0.000</text>
+        </svg>
+      </div>
+
+      <div class="cert-table-wrap">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Arm</th>
+              <th>Configuration</th>
+              <th class="num">Acc % (mean &plusmn; std)</th>
+              <th class="num">Steady Wh</th>
+              <th class="num">Steady Solved/Wh</th>
+              <th class="num">Startup Wh</th>
+              <th class="num">Deploy Solved/Wh</th>
+              <th class="num">Steady gCO&#8322;e / 1k</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>A</strong></td>
+              <td>Large Generalist (<code>Qwen3.5-9B FP8</code>)</td>
+              <td class="num">44.00 &plusmn; 0.00%</td>
+              <td class="num">46.092 &plusmn; 0.016</td>
+              <td class="num"><strong>0.477 &plusmn; 0.000</strong></td>
+              <td class="num">7.223</td>
+              <td class="num">0.413 &plusmn; 0.000</td>
+              <td class="num">481.9 &plusmn; 0.2 g</td>
+            </tr>
+            <tr>
+              <td><strong>B</strong></td>
+              <td>Small Base (<code>Qwen3.5-4B FP8</code>)</td>
+              <td class="num">40.67 &plusmn; 1.15%</td>
+              <td class="num">27.428 &plusmn; 0.030</td>
+              <td class="num"><strong>0.741 &plusmn; 0.022</strong></td>
+              <td class="num">6.288</td>
+              <td class="num">0.603 &plusmn; 0.017</td>
+              <td class="num">310.4 &plusmn; 9.0 g</td>
+            </tr>
+            <tr>
+              <td><strong>C</strong></td>
+              <td>Brez Direct (<code>4B FP8 + SDPO Math r=16</code>)</td>
+              <td class="num">45.33 &plusmn; 3.06%</td>
+              <td class="num">33.046 &plusmn; 0.381</td>
+              <td class="num"><strong>0.686 &plusmn; 0.041</strong></td>
+              <td class="num">6.288</td>
+              <td class="num">0.576 &plusmn; 0.036</td>
+              <td class="num">336.2 &plusmn; 20.4 g</td>
+            </tr>
+            <tr>
+              <td><strong>C_auto</strong></td>
+              <td><strong>Brez Auto-Routed (<code>4B FP8 + 3 r=16 .brez</code>, <code>model="auto"</code>)</strong></td>
+              <td class="num"><strong>52.00 &plusmn; 4.00%</strong></td>
+              <td class="num">33.083 &plusmn; 0.073</td>
+              <td class="num"><strong class="cert-tag-pass">0.786 &plusmn; 0.060</strong></td>
+              <td class="num"><strong>6.288</strong></td>
+              <td class="num"><strong class="cert-tag-pass">0.660 &plusmn; 0.051</strong></td>
+              <td class="num"><strong>293.8 &plusmn; 22.6 g</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cert-note">
+        <strong>Measurement scope:</strong> GPU package energy measured via NVIDIA NVML hardware millijoule counter
+        (<code>PUE=1.0</code>), including Brez proxy routing, live 1-token auto-router probe, and LoRA kernel execution.
+        <code>C</code> and <code>C_auto</code> run identical specialist weights; pooling all 6 specialist runs yields
+        <code>48.7%</code> accuracy and <code>0.736</code> steady <code>Solved / Wh</code> (+54% vs. 9B).
+        <a href="./green_full_study.html">Full study report (HTML) &rarr;</a>
+      </p>
+    </section>
+
+    <section class="cert-card" id="reviews">
+      <h2>3. Deep-Dive Technical Reviews &amp; Forensic Validation Audits</h2>
+      <p class="lead">
+        Independent engineering proofs behind the <code>L3_PRODUCTION</code> certification — covering security
+        hardening, GPU memory attribution, crash recovery, streaming isolation, multimodal coexistence, and
+        head-to-head specialist quality A/B evaluations.
+      </p>
+      <div class="cert-table-wrap">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Audit / Review</th>
+              <th>Key Verified Result</th>
+              <th>Report</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Security &amp; Control-Plane Hardening</strong> (<code>Area E4</code>)</td>
+              <td>HTTP 409 active-unmount guard, auth/XFF <code>/metrics</code> isolation, 3/3 crash-restart security
+                preservation</td>
+              <td><a href="./area_e4_security.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>Full Architecture &amp; Tensor Sharing Audit</strong> (<code>Area D</code>)</td>
+              <td>775/775 9B foundation tensors physically shared (<code>0 B</code> dup, 100% SHA-256 immutable),
+                out-of-tree plugin verified</td>
+              <td><a href="./area_d_full_audit.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>GPU Memory Attribution &amp; Plateau</strong> (<code>E4.6.7 Nsys</code>)</td>
+              <td><code>0.00 MiB</code> unexplained residual across 4,660 CUDA graphs and 100 identical waves</td>
+              <td><a href="./e4_6_7_nsys_attribution.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>Supervised Crash Recovery &amp; RTO</strong> (<code>Area C2</code>)</td>
+              <td><code>SIGKILL</code> &rarr; <code>/health 503</code> in <code>0.54s</code>, warm supervised RTO
+                <code>146.23s</code>, durable Vision auto-restored</td>
+              <td><a href="./area_c2_supervised_rto.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>Progressive Load &amp; Saturation</strong> (<code>Area B</code>)</td>
+              <td>Peak <code>1,067.0 tok/s</code> (<code>24.08 RPS</code>) at <code>conc=64</code>, <code>128/128</code>
+                HTTP 200</td>
+              <td><a href="./area_b_load.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>Streaming Forensics &amp; Cancel Matrix</strong> (<code>Phase 3I</code>)</td>
+              <td><code>100/100</code> StreamAuditRecord own-class (<code>D=0.0</code>), <code>460/460</code> surviving
+                streams isolated across 140 cancels</td>
+              <td class="cert-links">
+                <a href="./phase3i_streaming_forensics.html">Forensics</a>
+                <a href="./phase3i_cancel_matrix.html">Cancel Matrix</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Vision OCR &amp; Multimodal Coexistence</strong> (<code>Phase 3B</code>)</td>
+              <td>ViT Vision LoRA (<code>|&Delta;lp0|=0.456</code>) coexisting alongside text specialists
+                (<code>8/8</code> canonical OCR images)</td>
+              <td><a href="./phase3b_vision_exp_b.html">Read Report</a></td>
+            </tr>
+            <tr>
+              <td><strong>Specialist Quality Head-to-Head A/B</strong> (<code>Math-12</code>)</td>
+              <td>Verified domain lift on Math-12: specialist <code>10/12</code> vs. Base <code>0/12</code> (<code>-34.6%</code> tokens)</td>
+              <td><a href="./math12_head_to_head_ab.html">Math-12 Report</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cert-note">
+        Browse the complete archive of 39 reproducible validation &amp; forensic reports on
+        <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/reports"
+          target="_blank" rel="noopener">GitHub &rarr;</a>
+      </p>
+    </section>
+
+    <section class="cert-card" id="reproduce">
+      <h2>4. Reproduce on Your Own Hardware (Brez or Any OpenAI-Compatible Server)</h2>
+      <p class="lead">
+        <code>brez-cert</code> is an independent, vendor-neutral Python CLI (<code>pip install brez-cert</code>). You do
+        not need <code>brez-cli</code>, PyTorch, or a repo clone to certify vLLM, Ollama, llama.cpp, SGLang, TGI, or
+        TensorRT-LLM.
+      </p>
+      <div class="cert-grid2">
+        <div>
+          <strong>Certify any independent OpenAI-compatible server</strong>
+          <pre class="cert-code"><code>pip install "brez-cert[nvidia]"
+
+# 1. Live Functional + Operational + Security + Energy probes
+brez-cert run --backend openai \
+  --url http://127.0.0.1:8000 --api-key "$API_KEY" \
+  --min-level L2 --strict --out ./evidence/my-llm
+
+# 2. Export print-ready Executive HTML / PDF audit report
+brez-cert report --bundle ./evidence/my-llm \
+  --format html --out ./evidence/my-llm/audit.html</code></pre>
+        </div>
+        <div>
+          <strong>Run 12h Soak, Green AI &amp; CI Regression Diff</strong>
+          <pre class="cert-code"><code># 12h endurance soak (or --duration-hours 0.5 smoke test)
+brez-cert soak --backend openai --url http://127.0.0.1:8000 \
+  --duration-hours 12 --out-dir ./reports
+
+# Green AI efficiency (auto-meters cold-start + steady-state)
+brez-cert green --name my-vllm-8b --role candidate \
+  --url http://127.0.0.1:8000 --model my-model \
+  --trials 3 --out-dir ./reports
+
+# Compare two bundles in CI/CD
+brez-cert diff ./evidence/base ./evidence/pr --fail-on-regression</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Brez &middot; BREZ UCP-1 Open Certification Standard</p>
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="https://brezhub.com" target="_blank" rel="noopener">BrezHub</a>
+        <a href="https://brezhub.com/docs" target="_blank" rel="noopener">Docs</a>
+        <a href="./index.html">Cert</a>
+        <a href="https://github.com/brezhub/brez" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+
+</html>

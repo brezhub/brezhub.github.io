@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Progressive Load &amp; Saturation (Area B) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Production-Readiness Area B — Load &amp; Saturation Report (8 → 128 Concurrency)</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T15:32:57.426557</code> | <strong>Worker PID:</strong> <code>1115771</code></li>
+<li><strong>Peak Sustainable Throughput:</strong> <strong><code>1067.0 tok/s</code></strong> (<code>24.08 RPS</code>) at concurrency <strong><code>64</code></strong></li>
+<li><strong>Post-Saturation Recovery (<code>conc=1</code>):</strong> <code>ok=True</code>, <code>TTFT=0.077s</code>, <code>leaked_active_requests={}</code></li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Concurrency</th><th>OK</th><th>429/503</th><th>Other Err</th><th>RPS</th><th>Aggregate tok/s</th><th>TTFT p50 / p95 / p99</th><th>Wall p50 / p95 / p99</th><th>VRAM</th></tr></thead><tbody>
+<tr><td><strong>8</strong></td><td><code>8/8</code></td><td><code>0</code></td><td><code>0</code></td><td><code>5.4</code></td><td><strong><code>247.6</code></strong></td><td><code>0.193s / 0.201s / 0.201s</code></td><td><code>1.445s / 1.451s / 1.451s</code></td><td><code>19212 MiB</code></td></tr>
+<tr><td><strong>16</strong></td><td><code>16/16</code></td><td><code>0</code></td><td><code>0</code></td><td><code>10.65</code></td><td><strong><code>471.7</code></strong></td><td><code>0.307s / 0.311s / 0.313s</code></td><td><code>1.488s / 1.498s / 1.501s</code></td><td><code>19310 MiB</code></td></tr>
+<tr><td><strong>32</strong></td><td><code>32/32</code></td><td><code>0</code></td><td><code>0</code></td><td><code>18.04</code></td><td><strong><code>799.3</code></strong></td><td><code>0.521s / 0.543s / 0.546s</code></td><td><code>1.737s / 1.761s / 1.766s</code></td><td><code>19408 MiB</code></td></tr>
+<tr><td><strong>64</strong></td><td><code>64/64</code></td><td><code>0</code></td><td><code>0</code></td><td><code>24.08</code></td><td><strong><code>1067.0</code></strong></td><td><code>0.895s / 0.945s / 0.952s</code></td><td><code>2.565s / 2.614s / 2.632s</code></td><td><code>19620 MiB</code></td></tr>
+<tr><td><strong>96</strong></td><td><code>96/96</code></td><td><code>0</code></td><td><code>0</code></td><td><code>18.04</code></td><td><strong><code>794.8</code></strong></td><td><code>1.306s / 3.907s / 3.963s</code></td><td><code>4.02s / 5.167s / 5.219s</code></td><td><code>19622 MiB</code></td></tr>
+<tr><td><strong>128</strong></td><td><code>128/128</code></td><td><code>0</code></td><td><code>0</code></td><td><code>17.84</code></td><td><strong><code>787.0</code></strong></td><td><code>2.477s / 5.254s / 5.595s</code></td><td><code>5.509s / 6.778s / 6.935s</code></td><td><code>19622 MiB</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Full Architecture &amp; Tensor Sharing Audit (Area D) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Production-Readiness Area D — Full 32-Layer Qwen3.5-9B Foundation Tensor &amp; Immutability Audit</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T15:28:40.375099</code> | <strong>Elapsed:</strong> <code>100.94s</code></li>
+<li><strong>Complete <code>Qwen/Qwen3.5-9B</code> <code>state_dict</code> Audited:</strong> <strong><code>775/775</code> tensors</strong> (<code>17.98 GiB</code>, all 32 LM layers + 27 ViT blocks + visual merger + embeddings + <code>lm_head</code>)</li>
+<li><strong>Bit-Identical Storage Metadata (<code>data_ptr</code>, <code>storage_ptr</code>, <code>offset</code>, <code>shape</code>, <code>stride</code>):</strong> <strong><code>775/775</code></strong></li>
+<li><strong>Bit-Identical Cryptographic SHA-256 Digests (Immutability Proof):</strong> <strong><code>775/775</code></strong> (<code>mutated = 0</code>)</li>
+<li><strong>Shared Foundation Bytes:</strong> <code>19,306,216,416 B</code> (<code>17.98 GiB</code>) | <strong>Duplicated Foundation Bytes:</strong> <strong><code>0 B</code></strong></li>
+<li><strong>4 Real Materialized Brez Adapters Combined:</strong> <code>651.8 MiB</code> (<code>28</code> forward projections executed against shared weights)</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Mounted Real Brez Adapter</th><th>Matched Foundation Projections</th><th>Forward Ops Executed</th><th>Adapter Size</th></tr></thead><tbody>
+<tr><td><code>local/rust-coder-qwen35-9b</code></td><td><code>248</code></td><td><code>8</code></td><td><code>165.09 MiB</code></td></tr>
+<tr><td><code>community/partha11_qwen35-9b-sql:v2</code></td><td><code>248</code></td><td><code>8</code></td><td><code>165.09 MiB</code></td></tr>
+<tr><td><code>community/jackrong_qwen35-9b-math-reasoning</code></td><td><code>248</code></td><td><code>8</code></td><td><code>318.09 MiB</code></td></tr>
+<tr><td><code>local/vision-docui-qwen35-9b</code></td><td><code>4</code></td><td><code>4</code></td><td><code>3.52 MiB</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

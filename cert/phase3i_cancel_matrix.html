@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mid-Flight SSE Cancellation Matrix (Phase 3I) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Phase 3I — 5-Scenario Cancellation Isolation Matrix (20 Repetitions Each)</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T15:08:11.712269</code></li>
+<li><strong>Single Worker PID Unchanged:</strong> <code>True</code> (<code>[623694]</code>) | <strong>VRAM Delta:</strong> <code>+0 MiB</code></li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Scenario</th><th>Cancelled</th><th>Timeouts</th><th>Surviving/Rep</th><th>Total Surviving</th><th>Isolated (<code>own</code>)</th><th>Off-Diagonal</th><th>Leaked <code>active_requests</code></th><th>Wall</th></tr></thead><tbody>
+<tr><td><code>no_cancel_control</code></td><td>0</td><td>0</td><td>6</td><td>120</td><td><strong><code>120/120</code></strong></td><td><strong><code>0</code></strong></td><td><code>{}</code></td><td><code>12.46s</code></td></tr>
+<tr><td><code>single_cancel</code></td><td>1</td><td>0</td><td>5</td><td>100</td><td><strong><code>100/100</code></strong></td><td><strong><code>0</code></strong></td><td><code>{}</code></td><td><code>12.55s</code></td></tr>
+<tr><td><code>double_cancel</code></td><td>2</td><td>0</td><td>4</td><td>80</td><td><strong><code>80/80</code></strong></td><td><strong><code>0</code></strong></td><td><code>{}</code></td><td><code>12.05s</code></td></tr>
+<tr><td><code>triple_cancel</code></td><td>3</td><td>0</td><td>3</td><td>60</td><td><strong><code>60/60</code></strong></td><td><strong><code>0</code></strong></td><td><code>{}</code></td><td><code>12.25s</code></td></tr>
+<tr><td><code>timeout_plus_cancel</code></td><td>1</td><td>1</td><td>5</td><td>100</td><td><strong><code>100/100</code></strong></td><td><strong><code>0</code></strong></td><td><code>{}</code></td><td><code>13.13s</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>

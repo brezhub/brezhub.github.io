@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Supervised Crash Recovery &amp; RTO (Area C2) — BREZ UCP-1</title>
+<link rel="stylesheet" href="./report.css?v=1" />
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">&larr; Back to UCP-1 Certification Summary</a>
+  <h1>Brez Production-Readiness Area C2 — Supervised Recovery Qualification &amp; End-to-End RTO</h1>
+<ul>
+<li><strong>Timestamp:</strong> <code>2026-12-23T16:05:53.326354</code> | <strong>Overall:</strong> <strong><code>PASS</code></strong></li>
+<li><strong>End-to-End Production KPI (<code>RTO = T_first_inference - T_SIGKILL</code>):</strong> <strong><code>146.23s</code></strong> (all 5 specialists verified by <strong><code>148.99s</code></strong>)</li>
+<li><strong>Initial Cold Boot vs. Warm Supervised Recovery:</strong> <code>142.3s</code> → <strong><code>145.45s</code></strong> (<code>vllm_cache_files=1875</code>)</li>
+</ul>
+<h2>Recovery Timeline Milestones (from <code>T = 0.00s</code> Worker <code>SIGKILL</code>)</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Milestone</th><th>Elapsed Time</th><th>Details</th></tr></thead><tbody>
+<tr><td>Worker failure detected (<code>/health → 503</code>)</td><td><strong><code>+0.54s</code></strong></td><td>Proxy returned <code>HTTP 503 {&quot;status&quot;:&quot;recovering&quot;}</code></td></tr>
+<tr><td>Replacement worker spawned</td><td><strong><code>+44.53s</code></strong></td><td>PID <code>[1183849] → [1188610]</code></td></tr>
+<tr><td>Model + CUDA graphs + adapters ready (<code>/health → 200</code>)</td><td><strong><code>+145.45s</code></strong></td><td>Automatic replay of GOLD + durable Vision mount</td></tr>
+<tr><td><strong>First successful inference (<code>RTO</code>)</strong></td><td><strong><code>+146.23s</code></strong></td><td>Zero manual intervention</td></tr>
+<tr><td>All 5 specialists verified (16-tok isolation + OCR)</td><td><strong><code>+148.99s</code></strong></td><td><code>5/5</code> isolated, OCR=<code>True</code></td></tr>
+</tbody></table></div>
+<h2>Qualification Assertions</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Assertion</th><th>Result</th><th>Pass</th></tr></thead><tbody>
+<tr><td>Crash-during-manifest-persistence durability</td><td>valid JSON, no partial mount, prior mounts preserved</td><td><code>True</code></td></tr>
+<tr><td>Dynamic Vision mount auto-restored (no manual mount)</td><td><code>True</code></td><td><code>True</code></td></tr>
+<tr><td>Adapter SHA-256 fingerprints unchanged</td><td><code>True</code></td><td><code>True</code></td></tr>
+<tr><td>Leaked <code>active_requests</code></td><td><code>{}</code></td><td><code>True</code></td></tr>
+<tr><td>GPU VRAM before vs. after recovery</td><td><code>19178 → 19178 MiB</code></td><td><code>True</code></td></tr>
+</tbody></table></div>
+</div>
+</body>
+</html>
