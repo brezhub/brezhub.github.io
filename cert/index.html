@@ -23,7 +23,7 @@
       "description": "Tamper-evident (SHA256SUMS) UCP-1 production certification and C11 Green AI Efficiency (Solved Tasks / Wh) benchmarks for Brez multi-tenant base-plus-delta LLM serving."
     }
   </script>
-  <link rel="stylesheet" href="./cert.css?v=2" />
+  <link rel="stylesheet" href="./cert.css?v=3" />
 </head>
 
 <body>
@@ -88,20 +88,20 @@
         <table class="cert-table">
           <thead>
             <tr>
-              <th>Backend</th>
-              <th>Overall</th>
-              <th>Func / Oper / Sec</th>
-              <th>Counts</th>
+              <th class="nowrap">Backend</th>
+              <th class="nowrap">Overall</th>
+              <th class="nowrap">Func / Oper / Sec / Green</th>
+              <th class="nowrap">Counts</th>
               <th>Endurance Soak (<code>C09.02</code>)</th>
-              <th>Audit Report</th>
+              <th class="nowrap">Audit Report</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>vLLM</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
-              <td><code>33P / 0F / 7NA</code></td>
+              <td class="nowrap"><strong>vLLM</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
+              <td class="nowrap"><code>33P / 0F / 7NA</code></td>
               <td><code>364,344 / 364,344 OK</code> (48.0h 9B FP8, +0.50 MiB RSS, 0 errors; Ed25519 signed)</td>
               <td class="cert-links">
                 <a href="./vllm.html" target="_blank" rel="noopener">HTML Report</a>
@@ -110,10 +110,10 @@
               </td>
             </tr>
             <tr>
-              <td><strong>SGLang</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code></td>
-              <td><code>27P / 0F / 10NA</code></td>
+              <td class="nowrap"><strong>SGLang</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code></td>
+              <td class="nowrap"><code>27P / 0F / 10NA</code></td>
               <td><code>48,580 / 48,580 OK</code> (12.0h, 0 errors, Triton + CSGMV isolated)</td>
               <td class="cert-links">
                 <a href="./sglang.html" target="_blank" rel="noopener">HTML Report</a>
@@ -122,10 +122,10 @@
               </td>
             </tr>
             <tr>
-              <td><strong>llama.cpp</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
-              <td><code>27P / 0F / 12NA</code></td>
+              <td class="nowrap"><strong>llama.cpp</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
+              <td class="nowrap"><code>27P / 0F / 12NA</code></td>
               <td><code>656,872 / 656,872 OK</code> (48.0h, 0.0 MiB RSS growth, 0 errors; Ed25519 signed)</td>
               <td class="cert-links">
                 <a href="./llamacpp.html" target="_blank" rel="noopener">HTML Report</a>
@@ -134,10 +134,10 @@
               </td>
             </tr>
             <tr>
-              <td><strong>OpenVINO</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code></td>
-              <td><code>15P / 0F / 23NA</code></td>
+              <td class="nowrap"><strong>OpenVINO</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code></td>
+              <td class="nowrap"><code>15P / 0F / 23NA</code></td>
               <td><code>25,480 / 25,480 OK</code> (12.0h CPU, 0 errors, flat RSS)</td>
               <td class="cert-links">
                 <a href="./openvino.html" target="_blank" rel="noopener">HTML Report</a>
@@ -146,10 +146,10 @@
               </td>
             </tr>
             <tr>
-              <td><strong>Whisper</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code></td>
-              <td><code>8P / 0F / 29NA</code></td>
+              <td class="nowrap"><strong>Whisper</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code></td>
+              <td class="nowrap"><code>8P / 0F / 29NA</code></td>
               <td>Deterministic ASR audio decode &amp; auth/metrics isolation verified</td>
               <td class="cert-links">
                 <a href="./whisper.html" target="_blank" rel="noopener">HTML Report</a>
@@ -158,10 +158,10 @@
               </td>
             </tr>
             <tr>
-              <td><strong>Retrieval</strong></td>
-              <td><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
-              <td><code>L3 / L3 / L3</code></td>
-              <td><code>8P / 0F / 29NA</code></td>
+              <td class="nowrap"><strong>Retrieval</strong></td>
+              <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
+              <td class="nowrap"><code>L3 / L3 / L3</code></td>
+              <td class="nowrap"><code>8P / 0F / 29NA</code></td>
               <td>Unit-norm embeddings, deterministic cosine &amp; security isolation</td>
               <td class="cert-links">
                 <a href="./retrieval.html" target="_blank" rel="noopener">HTML Report</a>
