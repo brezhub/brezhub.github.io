@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description"
-    content="BREZ UCP-1 Universal Production Certification & Green AI Efficiency — 6/6 backends certified L3_PRODUCTION with 12-hour endurance soaks, security audits, and hardware-metered Solved Tasks / Wh benchmarks." />
+    content="BREZ UCP-1 Universal Production Certification & Green AI Efficiency — 6/6 backends certified L3_PRODUCTION (vLLM & llama.cpp C11 L4_OPTIMIZED) with 48-hour endurance soaks, Hybrid Ed25519 + ML-DSA-65 (FIPS 204) PQ attestation, and hardware-metered Solved Tasks / Wh benchmarks." />
   <title>UCP-1 Certification &amp; Green AI Benchmarks — Brez (BrezHub)</title>
   <link rel="canonical" href="https://brezhub.github.io/cert/" />
   <script type="application/ld+json">
@@ -46,9 +46,10 @@
     <section class="cert-hero">
       <h1>BREZ UCP-1 Production Certification &amp; Green AI Benchmarks</h1>
       <p>
-        Tamper-evident (<code>SHA256SUMS</code>), capability-aware production certification across
-        <strong>Functional</strong>, <strong>Operational</strong> (12-hour endurance soaks &amp; crash recovery),
-        <strong>Security</strong>, and <strong>C11 Green AI Efficiency</strong> (hardware-metered
+        Tamper-evident (<code>SHA256SUMS</code> + Hybrid <code>Ed25519 + ML-DSA-65</code> NIST FIPS 204 post-quantum
+        attestation), capability-aware production certification across
+        <strong>Functional</strong>, <strong>Operational</strong> (48-hour endurance soaks &amp; crash recovery),
+        <strong>Security</strong>, and <strong>C11 Green AI Efficiency (L4_OPTIMIZED)</strong> (hardware-metered
         <code>Solved Tasks / Wh</code>). Every result below is backed by raw JSON evidence and reproducible via
         <code>pip install brez-cert</code> on both Brez and any independent OpenAI-compatible LLM server.
       </p>
@@ -62,8 +63,8 @@
       </div>
       <div class="cert-stat">
         <div class="cert-stat-k">Verified Endurance Soak Requests</div>
-        <div class="cert-stat-v">1,095,276 / 1,095,276</div>
-        <div class="cert-stat-s">100% HTTP 200 across 120 combined soak hours (48h vLLM + 48h llama.cpp + 12h SGLang + 12h OpenVINO), 0 contaminations</div>
+        <div class="cert-stat-v">1,440,964 / 1,440,964</div>
+        <div class="cert-stat-s">100% HTTP 200 across 192 combined soak hours (4 &times; 48h: vLLM + SGLang + llama.cpp + OpenVINO), 0 contaminations</div>
       </div>
       <div class="cert-stat">
         <div class="cert-stat-k">Green AI Efficiency (Steady-State)</div>
@@ -102,7 +103,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
               <td class="nowrap"><code>33P / 0F / 7NA</code></td>
-              <td><code>364,344 / 364,344 OK</code> (48.0h 9B FP8, +0.50 MiB RSS, 0 errors; Ed25519 signed)</td>
+              <td><code>364,344 / 364,344 OK</code> (48.0h 9B FP8, +0.50 MiB RSS, 0 errors; Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./vllm.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/vllm"
@@ -114,7 +115,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code></td>
               <td class="nowrap"><code>27P / 0F / 10NA</code></td>
-              <td><code>48,580 / 48,580 OK</code> (12.0h, 0 errors, Triton + CSGMV isolated)</td>
+              <td><code>362,760 / 362,760 OK</code> (48.0h 9B FP8, +2.16 MiB RSS, 0 errors; Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./sglang.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/sglang"
@@ -126,7 +127,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code> &middot; <span class="cert-tag cert-tag-pass">C11 L4</span></td>
               <td class="nowrap"><code>27P / 0F / 12NA</code></td>
-              <td><code>656,872 / 656,872 OK</code> (48.0h, 0.0 MiB RSS growth, 0 errors; Ed25519 signed)</td>
+              <td><code>656,872 / 656,872 OK</code> (48.0h, 0.0 MiB RSS growth, 0 errors; Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./llamacpp.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/llamacpp"
@@ -138,7 +139,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code></td>
               <td class="nowrap"><code>15P / 0F / 23NA</code></td>
-              <td><code>25,480 / 25,480 OK</code> (12.0h CPU, 0 errors, flat RSS)</td>
+              <td><code>56,988 / 56,988 OK</code> (48.0h CPU, 0.0 MiB RSS growth, 0 errors; Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./openvino.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/openvino"
@@ -150,7 +151,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code></td>
               <td class="nowrap"><code>8P / 0F / 29NA</code></td>
-              <td>Deterministic ASR audio decode &amp; auth/metrics isolation verified</td>
+              <td>Deterministic ASR audio decode &amp; auth/metrics isolation verified (Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./whisper.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/whisper"
@@ -162,7 +163,7 @@
               <td class="nowrap"><span class="cert-tag cert-tag-pass">L3_PRODUCTION</span></td>
               <td class="nowrap"><code>L3 / L3 / L3</code></td>
               <td class="nowrap"><code>8P / 0F / 29NA</code></td>
-              <td>Unit-norm embeddings, deterministic cosine &amp; security isolation</td>
+              <td>Unit-norm embeddings, deterministic cosine &amp; security isolation (Ed25519 + ML-DSA-65 signed)</td>
               <td class="cert-links">
                 <a href="./retrieval.html" target="_blank" rel="noopener">HTML Report</a>
                 <a href="https://github.com/brezhub/brez/tree/main/benchmarks/rtx3090_validation_2026-12-23/ucp1_evidence/retrieval"
